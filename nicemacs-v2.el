@@ -563,18 +563,21 @@ already in its own frame."
 
 (setq key-description-pairs
       '(("SPC a" . "AI")
+        ("SPC a m" . "Modes and models")
+        ("SPC a s" . "Send context")
         ("SPC b" . "Buffers/Babel")
+        ("SPC b s" . "Scratch buffers")
         ("SPC c" . "Cursors")
-        ("SPC c" . "Delete")
+        ("SPC d" . "Delete")
         ("SPC f" . "Files/Dired")
         ("SPC F" . "Frame")
         ("SPC g" . "Git (magit)")
         ("SPC g c" . "Commits")
         ("SPC H" . "HELP!!!")
+        ("SPC H d" . "Describe")
         ("SPC m" . "Major")
         ("SPC m v" . "EnVironment")
         ("SPC m d" . "devtools (ESS)")
-        ("SPC m s" . "REPL (prog)/Sort (dired)")
         ("SPC m c" . "Code lint/format")
         ("SPC q" . "Quit/Exit")
         ("SPC s" . "Shell/Search")
@@ -592,6 +595,31 @@ already in its own frame."
 
 (dolist (pair key-description-pairs)
   (which-key-add-key-based-replacements (car pair) (cdr pair)))
+
+(which-key-add-major-mode-key-based-replacements
+  'emacs-lisp-mode "SPC m s" "Evaluate Lisp")
+
+(which-key-add-major-mode-key-based-replacements
+  'ess-r-mode
+  "SPC m s" "Evaluate R code"
+  "SPC m g" "Code navigation"
+  "SPC m c" "Code tools")
+
+(dolist (mode '(python-mode python-ts-mode))
+  (which-key-add-major-mode-key-based-replacements
+    mode
+    "SPC m s" "Send to Python"
+    "SPC m g" "Code navigation"
+    "SPC m c" "Refactoring"))
+
+(which-key-add-major-mode-key-based-replacements
+  'markdown-mode "SPC m s" "Send region to R")
+
+(which-key-add-major-mode-key-based-replacements
+  'sql-mode "SPC m s" "Send to SQL")
+
+(which-key-add-major-mode-key-based-replacements
+  'org-mode "SPC m p" "Export and publish")
 ;; Which-key:1 ends here
 
 ;; [[file:nicemacs-v2.org::*Diff-ing files][Diff-ing files:1]]
@@ -1972,6 +2000,8 @@ backup dictionary."
 
 (nice-leader
   "a '" #'agent-shell-opencode-start-agent
+  "a m m" #'agent-shell-cycle-session-mode
+  "a m s" #'agent-shell-set-session-model
   "a s r" #'agent-shell-send-region)
 
 (use-package copilot
