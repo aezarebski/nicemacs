@@ -263,6 +263,47 @@ model memory, or shut down the Ollama server if you are done with
 it. Keep the test directory and the downloaded model for Emacs.
 See the [[https://opencode.ai/docs/cli/commands/][OpenCode CLI reference]].
 
+*** Configure tool permissions
+
+OpenCode can read files, edit them, and run shell commands. You can
+decide which actions it may take on its own, which ones need your
+approval, and which ones it should refuse.
+
+For one project, put your rules in the project's =opencode.json=.
+For rules you want to use across projects, put them in your
+[[https://opencode.ai/docs/config#locations][global configuration file]], =~/.config/opencode/opencode.json=.
+If the file already exists, keep its other settings and add the
+=permissions= array alongside them. If it already has a
+=permissions= array, add your rules to that list.
+
+For example, this configuration asks before running a shell command
+or accessing a file outside the project:
+
+#+begin_src json
+{
+  "$schema": "https://opencode.ai/config.json",
+  "permissions": [
+    { "action": "shell", "resource": "*", "effect": "ask" },
+    { "action": "external_directory", "resource": "*", "effect": "ask" }
+  ]
+}
+#+end_src
+
+Each rule says what OpenCode is trying to do (=action=), what the
+rule applies to (=resource=), and what to do about it (=effect=).
+Here, =*= means any command or any outside directory, depending on
+the action. Use =allow= to proceed without asking, =ask= to request
+approval, or =deny= to block the action. If several rules match,
+the last one wins, so put specific exceptions after general rules.
+
+The project directory is where OpenCode starts working. It can
+access files elsewhere unless a permission rule or your operating
+system stops it. The =external_directory= rule covers OpenCode's
+file tools and the paths it can identify in shell commands. It
+does not isolate the process from the rest of your filesystem.
+
+See the [[https://opencode.ai/docs/permissions][OpenCode permissions guide]] for more examples.
+
 ** OpenCode in Emacs
 
 Use the same test project and Ollama server as in the terminal test.
@@ -405,6 +446,22 @@ press =RET= to send the prompt.
 
 If you have more than one session, use
 =M-x agent-shell-send-region-to= to choose the destination.
+
+*** Compose a multiline prompt
+
+For a longer request, the command =M-x agent-shell-prompt-compose=
+opens an agent-shell buffer. Press =C-c C-c= in the compose buffer to
+send the prompt and close the compose window. To include a code
+excerpt, select it in Evil visual state and use =SPC a s r= while the
+session is idle. Then open compose from the live prompt, add your
+question above the excerpt, and send the combined prompt.
+
+*** Send a screen shot
+
+=agent-shell-send-screenshot= allows you to send a screenshot, but
+this seems to primarily be of emacs. There is a similar
+=agent-shell-send-clipboard-image= command to provide an image off of
+the clipboard.
 
 ** Create and test a skill in agent-shell
 
