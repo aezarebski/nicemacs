@@ -1369,6 +1369,12 @@ can be slow).
 
 ** Magit
 
+*** Switching branches
+
+In the Magit status buffer, press =b= to open the branch menu, then
+=b= to choose checkout. Select a branch and press =RET=. To switch
+back, repeat =b b= and select the previous branch.
+
 *** Staging and unstaging multiple files
 
 You can select multiple files to unstage in one go using the region.
