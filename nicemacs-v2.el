@@ -1972,6 +1972,8 @@ backup dictionary."
 
 (nice-leader
   "a '" #'agent-shell-opencode-start-agent
+  "a m m" #'agent-shell-cycle-session-mode
+  "a b r" #'agent-shell-rename-buffer
   "a s r" #'agent-shell-send-region)
 
 (use-package copilot
