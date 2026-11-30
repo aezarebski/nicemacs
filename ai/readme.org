@@ -488,22 +488,28 @@ example, if the colour blue comes up, say "it was as blue as the
 ocean" rather than just "it was blue".
 #+end_src
 
-*** Try it from agent-shell
+**** Add reference material
 
-Visit =demo/edit-check.txt= and start a new OpenCode session with
-=M-x agent-shell-opencode-start-agent=. Select the OpenAI model
-used in the previous exercise, then send this prompt:
+Keep the workflow in =SKILL.md= and put detailed background,
+checklists, or worked examples in supporting files. In =SKILL.md=, say
+which file to read and when. Paths are relative to the directory
+containing =SKILL.md=, so =references/sky-colour.md= works even when
+OpenCode starts from the project root.
 
 #+begin_example
-Use the pirate skill to explain why the sky is blue.
+.agents/skills/pirate/
+├── SKILL.md
+└── references/
+    └── sky-colour.md
 #+end_example
 
-Look for a =skill= tool call if agent-shell shows it. The reply should
-begin with "Ahoy, matey!" and explain why the sky is blue. A pirate
-voice alone does not prove the skill loaded; look for the =skill= tool
-call if it is visible. If the agent does not choose the skill, check
-that the session started in =demo/=, the file is named exactly
-=SKILL.md=, and its description matches the request.
+Append this paragraph to the body of =SKILL.md=:
+
+#+begin_src markdown
+For questions about why Earth's sky looks blue, first read
+[Sky colour](references/sky-colour.md). Use it to explain the
+scattering in your own words, and link to the NASA source in your reply.
+#+end_src
 
 See the [[https://opencode.ai/docs/skills/][OpenCode skills guide]] for other discovery locations. The same
 format can often be reused with Codex or Claude, but each agent
