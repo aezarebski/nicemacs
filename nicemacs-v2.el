@@ -843,7 +843,9 @@ This uses /proc so may be fragile..."
 ;;
 (use-package dired
   :bind (:map dired-mode-map
-              ("-" . dired-up-directory))
+              ("-" . dired-up-directory)
+              ("<tab> RET" . dired-do-open)
+              ("TAB RET" . dired-do-open))
   :config
   (setq dired-listing-switches "-alh")
   (setq dired-dwim-target t))
@@ -851,15 +853,6 @@ This uses /proc so may be fragile..."
 
 ;; [[file:nicemacs-v2.org::*Dired][Dired:2]]
 (add-to-list 'revert-without-query "\\.png$")
-
-(use-package openwith
-  :ensure t
-  :config
-  (setq openwith-associations
-        (list (list (openwith-make-extension-regexp '("pdf"))
-                    "okular"
-                    '(file))))
-  (openwith-mode t))
 ;; Dired:2 ends here
 
 ;; [[file:nicemacs-v2.org::*Buffers, files, and dired][Buffers, files, and dired:1]]

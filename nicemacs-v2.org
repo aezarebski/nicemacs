@@ -996,7 +996,9 @@ this is more convenient.
   ;;
   (use-package dired
     :bind (:map dired-mode-map
-                ("-" . dired-up-directory))
+                ("-" . dired-up-directory)
+                ("<tab> RET" . dired-do-open)
+                ("TAB RET" . dired-do-open))
     :config
     (setq dired-listing-switches "-alh")
     (setq dired-dwim-target t))
@@ -1015,20 +1017,11 @@ opening PNGs.
 
 #+begin_src emacs-lisp :tangle nicemacs-v2.el :comments link
   (add-to-list 'revert-without-query "\\.png$")
-
-  (use-package openwith
-    :ensure t
-    :config
-    (setq openwith-associations
-          (list (list (openwith-make-extension-regexp '("pdf"))
-                      "okular"
-                      '(file))))
-    (openwith-mode t))
 #+end_src
 
-The use of the =openwith= package above means that when you click on a
-PDF in dired, it will open with Okular, rather than in the DocViewer
-in Emacs.
+In Dired, =TAB RET= runs =dired-do-open= to open marked files, or the file
+at point if none are marked, in the system's default application.
+Plain =RET= visits the file in Emacs.
 
 *** Searching
 
