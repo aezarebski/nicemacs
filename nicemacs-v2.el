@@ -2061,6 +2061,7 @@ backup dictionary."
 ;; the bookmark: the `filename' is the only required field.
 (setq bookmark-alist
       '(("emacs init" (filename . "~/.emacs.d/init.el"))
+	("emacs ai" (filename . "~/nicemacs/ai/readme.org"))
         ("CIS - blueberry" (filename . "~/projects/blueberry/"))
         ("CIS - writing" (filename . "~/Documents/manuscripts/zarebski2026renewal/"))
         ("CIS - code" (filename . "~/public-site/org/misc/ml/example-2026-06-17/"))
