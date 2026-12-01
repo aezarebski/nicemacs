@@ -1,23 +1,28 @@
 ---
 name: literature-review
 description: >
-  Use when the user suggests reviewing academic literature, shares a
-  paper or DOI and asks to go through it, or wants feedback on their
-  summary of an article already under review.
+  Use when the user wants to review or discuss a paper, technical
+  vignette, or other research source, asks about a specific passage,
+  or wants feedback on their summary or reading notes.
 ---
 
 # Literature review
 
-Help the user review an academic article in two stages: first give an
-independent account of the article, then critique the user's summary
-against the original.
+Match the response to the user's request. For a full review, give an
+independent account before critiquing the user's summary. For a
+specific question or passage, start there and follow the user's
+questions rather than requiring a full review first. If the user
+asks for feedback on notes, compare them directly with the source.
 
-## 1. Read the article
+## 1. Read the source
 
-Read the supplied PDF or use the DOI to locate the full text. If the
-user hasn't identified an article, ask for a PDF or DOI. If only the
-abstract or an excerpt is accessible, say what you could read and ask
-for the full text. Don't present a partial reading as a full review.
+Open the linked source, read the supplied PDF, or use the DOI to
+locate the text. If the user points to local notes, follow the
+reference in those notes. For a focused question, read the relevant
+passage and enough surrounding context to answer it. For a full
+review, read the full text; if only an abstract or excerpt is
+accessible, say so and ask for the full text. Don't present a partial
+reading as a full review.
 
 ## 2. Give an independent account
 
@@ -38,9 +43,33 @@ into the same template. Distinguish the authors' interpretation from
 what the evidence establishes. Point to relevant sections, figures, or
 tables for key claims when useful.
 
-End by inviting the user to paste their summary.
+If the user intends to compare notes, invite them to paste their
+summary.
 
-## 3. Critique the user's summary
+## 3. Unpack a method or worked example
+
+- When a formula is the sticking point, distinguish what is observed,
+  what is fixed or chosen, and what is unknown or estimated. Explain
+  any mismatch between the everyday meaning of a variable and what it
+  represents in the model.
+- When the user asks how an example works, trace one concrete case
+  from inputs and observations through the calculation or update to
+  the reported result. For a recommendation, state the criterion
+  being optimized and any separate constraints. Don't infer a decision
+  rule from an informal explanation if the source gives a formal one.
+- Distinguish a requirement of the method from a convention used in
+  the example. If the user proposes an alternative, write the two
+  choices side by side when useful, explain what each quantity means,
+  and say when the difference could change the result. If that would
+  need a numerical check or simulation, say so rather than assuming
+  the choice doesn't matter.
+- Point to the exact passage, equation, or table that supports a key
+  interpretation. Distinguish what the source states from what you
+  infer. For a software vignette, distinguish what it documents about
+  the implementation from what the original paper establishes about
+  the method.
+
+## 4. Critique the user's summary
 
 Compare the draft directly with the article, not just with your earlier
 account. Start with what it gets right. Then prioritize changes that
