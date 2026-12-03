@@ -164,6 +164,7 @@
   :config
   (evil-mode 1)
   (evil-set-initial-state 'comint-mode 'emacs)
+  (evil-set-initial-state 'agent-shell-mode 'normal)
   (evil-set-initial-state 'inferior-ess-mode 'emacs)
   (evil-set-initial-state 'inferior-ess-r-mode 'emacs)
   (evil-set-initial-state 'inferior-python-mode 'emacs))
