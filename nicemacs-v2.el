@@ -1022,10 +1022,14 @@ KEY is the keybinding (as a string) to trigger the rgrep function."
 (nice-rgrep-directory "journal" "~/Documents/journal" "*.org" "j")
 (nice-rgrep-directory "reviews" "~/Documents/bibliography" "*" "r")
 
-(nice-leader "s g ." (lambda ()
-                               (interactive)
-                               (rgrep (read-string "Search terms: ")
-                                      "*")))
+(defun nice-rgrep-here ()
+  "Search recursively from the current Dired directory or `default-directory'."
+  (interactive)
+  (rgrep (read-string "Search terms: ") "*"
+	 (if (derived-mode-p 'dired-mode) (dired-current-directory)
+	   default-directory)))
+
+(nice-leader "s g ." #'nice-rgrep-here)
 
 ;; Be virtuous and lead by example
 ;; ===============================
@@ -1168,13 +1172,18 @@ kill ring."
       (kill-new (buffer-string)))
     (kill-buffer temp-buffer)))
 
+(defun nice-pretty-print-sexp ()
+  "Pretty-print and indent the expression immediately after point."
+  (interactive)
+  (indent-pp-sexp t))
+
 (with-eval-after-load 'elisp-mode
   (nice-local-leader
     :keymaps 'emacs-lisp-mode-map
     "s c" #'eval-last-sexp
     "s b" #'eval-buffer
     "s r" #'eval-region
-    "c l" #'pp-sexp-to-kill-ring))
+    "c l" #'nice-pretty-print-sexp))
 ;; Emacs lisp:1 ends here
 
 ;; [[file:nicemacs-v2.org::*Emacs Speaks Statistics (ESS)][Emacs Speaks Statistics (ESS):1]]
