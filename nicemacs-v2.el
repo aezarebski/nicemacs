@@ -1048,6 +1048,11 @@ KEY is the keybinding (as a string) to trigger the rgrep function."
                                         ; overwhelming.
       completion-ignore-case t)
 
+(define-key completion-in-region-mode-map (kbd "TAB")
+            #'minibuffer-choose-completion)
+(define-key completion-in-region-mode-map (kbd "<tab>")
+            #'minibuffer-choose-completion)
+
 
 ;; Be powerful with packages
 ;; =========================
