@@ -1092,6 +1092,7 @@ KEY is the keybinding (as a string) to trigger the rgrep function."
 (nice-canned-commit-message notes "update notes" "n")
 (nice-canned-commit-message review "update reading list" "r")
 (nice-canned-commit-message spelling "update spelling cheatsheet" "s")
+(nice-canned-commit-message trials "trials docs" "t")
 (nice-canned-commit-message website "update website" "w")
 (nice-canned-commit-message yasnippet "yasnippet" "y")
 ;; Configuration:3 ends here
