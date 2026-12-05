@@ -262,7 +262,11 @@
   (global-ligature-mode nil))
 
 
-(defvar nice-font-list '("JetBrains Mono" "TeX Gyre Pagella" "Noto Sans" "Inclusive Sans")
+(defvar nice-font-list
+  '("JetBrains Mono"
+    "TeX Gyre Pagella"
+    "Noto Sans"
+    "Inclusive Sans")
   "Ordered list of fonts for the font menu.")
 
 (defun nice-apply-font (font)
@@ -390,8 +394,13 @@ active, and turns it off if it is."
 
 ;; [[file:nicemacs-v2.org::*Theme and font selection][Theme and font selection:1]]
 (defvar nice-theme-list
-  '(leuven leuven-dark organic-green modus-vivendi-tinted
-    solarized-light-high-contrast solarized-dark-high-contrast nil)
+  '(leuven
+    organic-green
+    modus-vivendi-tinted
+    solarized-light-high-contrast
+    solarized-dark-high-contrast
+    nord
+    nil)
   "Ordered list of themes for the theme menu.  Nil means no theme.")
 
 (defun nice-apply-theme (theme)
