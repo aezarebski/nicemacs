@@ -85,3 +85,34 @@ unless asked.
 If the user provides their summary up front and asks for feedback, give
 the critique directly. Don't claim that any account written after seeing
 the draft is independent.
+
+## 5. Offer an Anki card
+
+When the review has settled on a summary, or it seems likely the user
+is done editing, offer one optional Anki card based on a useful detail
+from the source. This is an invitation, not an assumption that the user
+wants to add a card; don't interrupt an active editing exchange to
+offer one. A good candidate might be a manuscript-specific key term or
+a mathematical object, such as a probability distribution whose PMF or
+PDF is worth remembering. Avoid commonplace definitions that are
+unlikely to merit memorization. If no genuinely useful candidate stands
+out, skip the offer.
+
+Write the suggested card in org-mode using this structure:
+
+```org
+** Topic: Concise title
+:PROPERTIES:
+:ANKI_NOTE_TYPE: Basic
+:END:
+
+*** Front
+A focused question?
+
+*** Back
+A concise, self-contained answer.
+```
+
+Offer the card for the user's approval or revision rather than implying
+it has been added to their collection. Keep it focused, accurate to the
+source, and understandable without relying on unstated context.
