@@ -262,24 +262,13 @@
   (global-ligature-mode nil))
 
 
-(defvar nice-font-list '("JetBrains Mono" "TeX Gyre Pagella" "Noto Sans")
-  "List of fonts to cycle through.")
+(defvar nice-font-list '("JetBrains Mono" "TeX Gyre Pagella" "Noto Sans" "Inclusive Sans")
+  "Ordered list of fonts for the font menu.")
 
-(defvar nice-current-font-index 0
-  "Index of the current font in `nice-font-list`.")
-
-(defun nice-apply-current-font ()
-  "Set the font based on `nice-current-font-index`."
-  (let ((font (nth nice-current-font-index nice-font-list)))
-    (set-frame-font font t t)
-    (message "Switched to font: %s" font)))
-
-(defun nice-toggle-font ()
-  "Cycle through fonts in `nice-font-list`."
-  (interactive)
-  (setq nice-current-font-index
-        (mod (1+ nice-current-font-index) (length nice-font-list)))
-  (nice-apply-current-font))
+(defun nice-apply-font (font)
+  "Set the default FONT for existing and future graphical frames."
+  (set-frame-font font t t)
+  (message "Switched to font: %s" font))
 
 (defun nice-toggle-ligatures ()
   "Toggle ligatures on and off."
@@ -298,7 +287,6 @@
 (nice-leader
   "t F" 'toggle-frame-fullscreen
   "t m" 'nice-toggle-menu-bar
-  "t w" 'nice-toggle-font
   "t a" 'nice-toggle-ligatures
   "t l" 'toggle-truncate-lines)        ;; toggle how lines are
                                        ;; displayed.
@@ -400,94 +388,39 @@ active, and turns it off if it is."
   "t f" 'nice-toggle-fill-column-indicator)
 ;; General:1 ends here
 
-;; [[file:nicemacs-v2.org::*Theme: Leuven][Theme: Leuven:1]]
-(defvar nice-theme-list '(leuven leuven-dark organic-green)
-  "List of themes to cycle through.")
+;; [[file:nicemacs-v2.org::*Theme and font selection][Theme and font selection:1]]
+(defvar nice-theme-list
+  '(leuven leuven-dark organic-green modus-vivendi-tinted
+    solarized-light-high-contrast solarized-dark-high-contrast nil)
+  "Ordered list of themes for the theme menu.  Nil means no theme.")
 
-(defvar nice-current-theme-index 0
-  "Index of the current theme in `nice-theme-list`.")
-
-(defun nice-apply-current-theme ()
-  "Disable current theme and load the one at `nice-current-theme-index`."
-  (mapc #'disable-theme custom-enabled-themes)
-  (let ((theme (nth nice-current-theme-index nice-theme-list)))
-    (load-theme theme t)
-    (message "Switched to theme: %s" theme)))
-;; Theme: Leuven:1 ends here
-
-;; [[file:nicemacs-v2.org::*Font and theme combos][Font and theme combos:1]]
-(defvar nice-theme-and-font-combos
-  '((:key "1"
-     :name "Day (Leuven + JetBrains Mono"
-     :theme leuven
-     :font  "JetBrains Mono")
-    (:key "2"
-     :name "Green (organic-green + JetBrains Mono)"
-     :theme organic-green
-     :font "JetBrains Mono")
-    (:key "3"
-     :name "Dark (modus-vivendi-tinted + JetBrains Mono"
-     :theme modus-vivendi-tinted
-     :font  "JetBrains Mono")
-    (:key "4"
-     :name "Day (solarized-light + JetBrains Mono"
-     :theme solarized-light-high-contrast
-     :font  "JetBrains Mono")
-    (:key "5"
-     :name "Day (solarized-light + Inclusive"
-     :theme solarized-light-high-contrast
-     :font  "Inclusive Sans")
-    (:key "6"
-     :name "Night (solarized-dark + Inclusive"
-     :theme solarized-dark-high-contrast
-     :font  "Inclusive Sans")
-    (:key "7"
-     :name "Default (Emacs + JetBrains Mono)"
-     :theme nil
-     :font "JetBrains Mono"))
-  "Ordered list of theme+font preset combinations")
-
-(defun nice--apply-theme (theme)
-  "Disable current themes, then load THEME if non-nil."
+(defun nice-apply-theme (theme)
+  "Switch to THEME, or disable all themes if THEME is nil."
+  ;; Load without enabling first, so a failed load leaves the old theme active.
+  (when theme
+    (load-theme theme t t))
   (mapc #'disable-theme custom-enabled-themes)
   (when theme
-    (load-theme theme t)))
+    (enable-theme theme))
+  (message "Switched to theme: %s" (or theme "None")))
 
-(defun nice--apply-font (font)
-  "Set frame FONT for all frames and future ones."
-  (set-frame-font font t t))
+;; Tell General that the computed keys are bindings, not positional arguments.
+(cl-loop for font in nice-font-list
+         for number from 1
+         do (let ((selected-font font))
+              (nice-leader :start-maps t
+                (format "t t f %d" number)
+                (list :def (lambda () (interactive) (nice-apply-font selected-font))
+                      :which-key font))))
 
-(defun nice-apply-theme-font-preset (preset)
-  "Apply the theme+font PRESET from `nice-theme-and-font-combos'."
-  (let* ((theme (plist-get preset :theme))
-         (font  (plist-get preset :font))
-         (name  (plist-get preset :name)))
-    (nice--apply-theme theme)
-    (nice--apply-font font)
-    (message "Applied: %s (theme: %s, font: %s)" name theme font)))
-
-(dolist (preset nice-theme-and-font-combos)
-  (let* ((key (plist-get preset :key))
-         (name (plist-get preset :name))
-         (fname (intern (format "nice-apply-theme-font-%s" key))))
-    (when key
-      (defalias fname
-        `(lambda () (interactive)
-           (nice-apply-theme-font-preset ',preset)))
-      (nice-leader (concat "t t " key) fname)
-      (which-key-add-key-based-replacements (concat "SPC t t " key)
-        (format "Theme+Font: %s" name)))))
-
-(nice-leader
-  "t t 1" #'nice-apply-theme-font-1
-  "t t 2" #'nice-apply-theme-font-2
-  "t t 3" #'nice-apply-theme-font-3
-  "t t 4" #'nice-apply-theme-font-4
-  "t t 5" #'nice-apply-theme-font-5
-  "t t 6" #'nice-apply-theme-font-6
-  "t t 7" #'nice-apply-theme-font-7)
-
-;; Font and theme combos:1 ends here
+(cl-loop for theme in nice-theme-list
+         for number from 1
+         do (let ((selected-theme theme))
+              (nice-leader :start-maps t
+                (format "t t t %d" number)
+                (list :def (lambda () (interactive) (nice-apply-theme selected-theme))
+                      :which-key (if theme (symbol-name theme) "No theme")))))
+;; Theme and font selection:1 ends here
 
 ;; [[file:nicemacs-v2.org::*Other][Other:1]]
 ;; Rainbow-mode will highlight strings indicating colours,
@@ -584,7 +517,9 @@ already in its own frame."
         ("SPC s" . "Shell/Search")
         ("SPC S" . "Spelling")
         ("SPC t" . "Toggles")
-        ("SPC t t" . "Themes and fonts")
+        ("SPC t t" . "Toggle theme and font")
+        ("SPC t t f" . "Fonts")
+        ("SPC t t t" . "Colour themes")
         ("SPC v" . "Visitors")
         ("SPC v b" . "Bibtex")
         ("SPC v f" . "Files")
@@ -822,9 +757,10 @@ This uses /proc so may be fragile..."
     (when (file-directory-p dir)
       (eshell/cd dir))))
 
-;; (defun nice-eshell-mode-setup ()
-;;   (setenv "TERM" "dumb")
-;;   (setenv "GIT_PAGER" "cat"))
+(with-eval-after-load 'sh-script
+  (nice-local-leader
+    :keymaps 'sh-mode-map
+    "c r" #'eglot-rename))
 
 (add-hook 'eshell-mode-hook 'nice-eshell-mode-setup)
 ;; Shells:1 ends here
@@ -2099,7 +2035,7 @@ backup dictionary."
         ("website - notes - org-mode" (filename . "~/public-site/org/notes/org-mode-notes.org"))
         ("website - notes - python" (filename . "~/public-site/org/notes/python-notes.org"))
         ("website - notes - R" (filename . "~/public-site/org/notes/r-notes.org"))
-        ("website - notes - trials" (filename . "~/public-site/org/notes/trials-notes.org"))
+        ("trials" (filename . "~/projects/trials/notes.org"))
         ("website - lists - books" (filename . "~/public-site/org/lists/books.org"))
         ("website - lists - movies" (filename . "~/public-site/org/lists/movies-and-series.org"))
         ("website - misc - ggplot2" (filename . "~/public-site/org/misc/ggplot2/"))
