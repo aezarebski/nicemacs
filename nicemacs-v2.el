@@ -2127,6 +2127,8 @@ backup dictionary."
 ;;
 ;; $ java -jar </path/to/plantuml.jar> -tpng </path/to/diagram.puml>
 ;;
+;; TODO The PNG export function's binding isn't correct in
+;; `which-key'.
 (defun nice-plantuml-export-png ()
   "Save the current PlantUML file and render it as a PNG beside it."
   (interactive)
