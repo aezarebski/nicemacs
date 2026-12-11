@@ -788,6 +788,7 @@ This uses /proc so may be fragile..."
 ;; - x :: execute deletion
 ;;
 (use-package dired
+  :hook (dired-mode . dired-hide-details-mode)
   :bind (:map dired-mode-map
               ("-" . dired-up-directory)
               ("<tab> RET" . dired-do-open)
@@ -1954,7 +1955,7 @@ backup dictionary."
 
 (use-package agent-shell
   :ensure t
-  :commands agent-shell-send-region)
+  :commands (agent-shell-send-region agent-shell-set-session-model))
 
 (nice-leader
   "a '" #'agent-shell-opencode-start-agent
