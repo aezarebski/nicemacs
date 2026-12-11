@@ -788,6 +788,7 @@ This uses /proc so may be fragile..."
 ;; - x :: execute deletion
 ;;
 (use-package dired
+  :hook (dired-mode . dired-hide-details-mode)
   :bind (:map dired-mode-map
               ("-" . dired-up-directory)
               ("<tab> RET" . dired-do-open)
@@ -1147,9 +1148,11 @@ kill ring."
   :init
   (setq ess-etc-directory (concat (car (directory-files "~/.emacs.d/elpa/" t "ess-[0-9]+")) "/etc/"))
   :mode ("\\.Rmd" . Rmd-mode)
+  :hook (ess-r-mode . outline-minor-mode)
   :config
   (setq ess-default-style 'DEFAULT
-        ess-history-file nil)
+        ess-history-file nil
+        ess-r-outline-style 'RStudio)
   (nice-local-leader
     :keymaps 'ess-r-mode-map
     "s b" #'ess-eval-buffer
@@ -1161,6 +1164,8 @@ kill ring."
     "c l" #'nice-code-lint-buffer-r
     "c i" #'indent-region
     "c r" #'eglot-rename
+    "o s" #'outline-show-all
+    "o h" #'outline-hide-body
     "'"   #'ess-switch-to-inferior-or-script-buffer
     "g d" #'xref-find-definitions
     "g r" #'xref-find-references
@@ -1950,7 +1955,7 @@ backup dictionary."
 
 (use-package agent-shell
   :ensure t
-  :commands agent-shell-send-region)
+  :commands (agent-shell-send-region agent-shell-set-session-model))
 
 (nice-leader
   "a '" #'agent-shell-opencode-start-agent
