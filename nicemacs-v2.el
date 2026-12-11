@@ -1096,6 +1096,7 @@ KEY is the keybinding (as a string) to trigger the rgrep function."
          (magit-commit-create (list "--edit" (concat "-m \"" commit-message "\"")))))
      (nice-leader ,(concat "g c " key) (intern ,(format "nccm-%s" fname)))))
 
+(nice-canned-commit-message ai "ai slop" "a")
 (nice-canned-commit-message emacs "update emacs config" "e")
 (nice-canned-commit-message bibtex "update bibtex entries" "b")
 (nice-canned-commit-message flashcards "flashcards" "f")
